@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadRescue Systems | GoHighLevel Setup for Real Estate Agents</title>
+<meta name="description" content="I set up GoHighLevel for real estate agents — missed-call text-back, lead nurture sequences, and full pipeline automation. Free 15-minute audit.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --navy:   #16243C;
+    --navy2:  #1C2E48;
+    --gold:   #D4A24C;
+    --gold2:  #E8C07A;
+    --cream:  #F6F1E7;
+    --muted:  #7A9ABE;
+    --dark:   #0D1724;
+    --card:   rgba(255,255,255,0.04);
+    --border: rgba(212,162,76,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Inter', sans-serif;
+    color: #C8D8E8;
+    min-height: 100vh;
+    /* Subtle animated gradient background */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212,162,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(22,36,60,0.8) 0%, transparent 60%);
+  }
+
+  /* ── Wrapper ── */
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* ── Logo / Avatar placeholder ── */
+  .avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--navy2);
+    border: 2px solid var(--gold);
+    display: flex; align-items:center; justify-content:center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px; font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+    position: relative;
+    overflow: hidden;
+  }
+  .avatar::after {
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 35% 35%, rgba(212,162,76,0.15) 0%, transparent 60%);
+  }
+
+  /* ── Name + descriptor ── */
+  .brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px; font-weight: 900;
+    color: #FFFFFF;
+    text-align: center; letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .brand-name .gold { color: var(--gold); }
+  .brand-descriptor {
+    font-size: 12px; color: var(--muted);
+    text-align: center; font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+
+  /* ── Hero statement ── */
+  .hero {
+    text-align: center;
+    margin-bottom: 36px;
+    padding: 0 8px;
+  }
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px; font-weight: 900;
+    color: #FFFFFF; line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .hero h1 em { color: var(--gold); font-style:normal; }
+  .hero p {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    width: 40px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    opacity: 0.5;
+    margin: 0 auto 32px;
+  }
+
+  /* ── CTA Buttons ── */
+  .links {
+    display: flex; flex-direction: column;
+    gap: 12px; width: 100%;
+    margin-bottom: 36px;
+  }
+
+  .link-btn {
+    display: flex; align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+  }
+  .link-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .link-btn:active { transform: translateY(0); }
+
+  .link-btn.primary {
+    background: var(--gold);
+    border: 2px solid var(--gold);
+  }
+  .link-btn.primary .btn-icon { color: var(--navy); font-size: 18px; }
+  .link-btn.primary .btn-text { color: var(--navy); }
+  .link-btn.primary .btn-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .link-btn.primary .btn-sub { font-size: 11px; font-weight: 500; opacity: 0.7; }
+
+  .link-btn.secondary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .link-btn.secondary .btn-icon { color: var(--gold); font-size: 18px; }
+  .link-btn.secondary .btn-text { color: #C8D8E8; }
+  .link-btn.secondary .btn-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 700;
+  }
+  .link-btn.secondary .btn-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+  .btn-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .btn-arrow { color: var(--muted); font-size: 14px; opacity: 0.5; }
+  .link-btn.primary .btn-arrow { color: var(--navy); opacity: 0.5; }
+
+  /* ── Proof strip ── */
+  .proof {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    gap: 0;
+    align-items: center;
+  }
+  .proof-item {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 4px;
+    padding: 0 10px;
+  }
+  .proof-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .proof-label {
+    font-size: 10px; color: var(--muted);
+    text-align: center; line-height: 1.3;
+    font-weight: 500;
+  }
+  .proof-divider { width: 1px; height: 40px; background: var(--border); }
+
+  /* ── What I do — quick explainer ── */
+  .explainer {
+    width: 100%;
+    margin-bottom: 36px;
+  }
+  .explainer-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+    text-align: center; opacity: 0.8;
+  }
+  .service-list { display: flex; flex-direction: column; gap: 10px; }
+  .service-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 10px;
+  }
+  .service-icon { font-size: 16px; min-width: 20px; margin-top: 1px; }
+  .service-content {}
+  .service-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: #FFFFFF; margin-bottom: 3px;
+  }
+  .service-desc {
+    font-size: 11px; color: var(--muted); line-height: 1.45;
+  }
+
+  /* ── DM keyword prompt ── */
+  .dm-box {
+    width: 100%;
+    background: rgba(212,162,76,0.07);
+    border: 1px solid rgba(212,162,76,0.25);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 36px;
+    text-align: center;
+  }
+  .dm-box p {
+    font-size: 12px; color: var(--muted); line-height: 1.6;
+  }
+  .dm-box strong { color: var(--gold); font-family: 'Montserrat',sans-serif; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    font-size: 11px; color: #2A3A50;
+    line-height: 1.6;
+  }
+  .footer a { color: #3A5070; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Avatar -->
+  <div class="avatar">LR</div>
+
+  <!-- Brand -->
+  <div class="brand-name">Lead<span class="gold">Rescue</span> Systems</div>
+  <div class="brand-descriptor">GoHighLevel Setup for Real Estate Agents</div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Your leads deserve a<br><em>faster response</em> than you can give them.</h1>
+    <p>I set up GoHighLevel so your business responds to leads in 60 seconds — automatically — while you're at showings, on calls, or off the clock.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Links -->
+  <div class="links">
+
+    <a class="link-btn primary" href="https://calendly.com/YOUR-LINK-HERE" target="_blank">
+      <div class="btn-icon">📅</div>
+      <div class="btn-text">
+        <div class="btn-label">Book a Free 15-Min Audit</div>
+        <div class="btn-sub">I'll review your setup and tell you exactly what's missing</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn secondary" href="https://www.instagram.com/leadrescuesystems" target="_blank">
+      <div class="btn-icon">📲</div>
+      <div class="btn-text">
+        <div class="btn-label">See How It Works — Instagram</div>
+        <div class="btn-sub">Real builds, real sequences, no fluff</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn secondary" href="https://YOUR-NOTION-PORTFOLIO-LINK" target="_blank">
+      <div class="btn-icon">📋</div>
+      <div class="btn-text">
+        <div class="btn-label">View Demo Build & Case Study</div>
+        <div class="btn-sub">Full GHL setup walkthrough with screenshots</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn secondary" href="mailto:hello@leadrescuesystems.com">
+      <div class="btn-icon">✉️</div>
+      <div class="btn-text">
+        <div class="btn-label">Email Me Directly</div>
+        <div class="btn-sub">hello@leadrescuesystems.com</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+  </div>
+
+  <!-- Proof strip -->
+  <div class="proof">
+    <div class="proof-item">
+      <div class="proof-num">60s</div>
+      <div class="proof-label">Lead response time after setup</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <div class="proof-num">5</div>
+      <div class="proof-label">-step nurture sequence included</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <div class="proof-num">$0</div>
+      <div class="proof-label">to get a free audit call</div>
+    </div>
+  </div>
+
+  <!-- What I do -->
+  <div class="explainer">
+    <div class="explainer-title">What I set up for you</div>
+    <div class="service-list">
+      <div class="service-item">
+        <div class="service-icon">⚡</div>
+        <div class="service-content">
+          <div class="service-name">Missed-Call Text-Back</div>
+          <div class="service-desc">Every missed call triggers an automatic SMS response in under 60 seconds. No lead left waiting.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">📧</div>
+        <div class="service-content">
+          <div class="service-name">Lead Nurture Sequences</div>
+          <div class="service-desc">5-step email + SMS sequence that keeps leads warm for up to 2 weeks after first contact.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">📊</div>
+        <div class="service-content">
+          <div class="service-name">Pipeline & Stage Automation</div>
+          <div class="service-desc">Hot leads bubble to the top automatically. You see exactly where every prospect stands.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">⭐</div>
+        <div class="service-content">
+          <div class="service-name">Review Request Automation</div>
+          <div class="service-desc">After every closing, GHL automatically asks for a Google review. Passive reputation building.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DM prompt -->
+  <div class="dm-box">
+    <p>On Instagram or Facebook?<br>
+    DM me <strong>"AUDIT"</strong> for a free account review<br>
+    or <strong>"START"</strong> to tell me about your setup.</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    LeadRescue Systems &nbsp;·&nbsp; GoHighLevel Automation<br>
+    <a href="mailto:hello@leadrescuesystems.com">hello@leadrescuesystems.com</a>
+  </div>
+
+</div>
+</body>
+</html>
